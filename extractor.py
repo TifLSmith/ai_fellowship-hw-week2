@@ -29,7 +29,7 @@ def extract_event_date(text):
 
     BUG: this returns the first date in the text, even when that date is a deadline.
     """
-    match = re.search(DATE_PATTERN, text)
+    match = re.finditer(DATE_PATTERN, text)
     if match:
         return to_iso(match)
     return None

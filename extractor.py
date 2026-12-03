@@ -29,8 +29,10 @@ def extract_event_date(text):
 
     BUG: this returns the first date in the text, even when that date is a deadline.
     """
-    match = re.finditer(DATE_PATTERN, text)
-    if match:
+    for match in re.finditer(DATE_PATTERN, text):
+        before = text[max(0, match.start() - 40):match.start()].lower()
+        if "presale" in before or "rsvp" in before or "lottery" in before:
+            continue  # this date is a deadline, skip it
         return to_iso(match)
     return None
 
